@@ -1,0 +1,1 @@
+const lang=new URLSearchParams(location.search).get("lang");const u=new URL("../index.html",location.href);if(["eo","fr","en","ru"].includes(lang))u.searchParams.set("lang",lang);window.top.location.href=u.href;

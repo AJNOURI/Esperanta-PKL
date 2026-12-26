@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consonnes · Esperanta PKL</title>
+<style>
+:root{color-scheme:light;--ink:#172a2a;--sub:#4b6060;--paper:#f6f7f3;--accent:#17654d;--line:#d3dcd4;--soft:#e6efe7;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--paper);color:var(--ink)}button,select{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible,video:focus-visible,summary:focus-visible{outline:3px solid #a34a08;outline-offset:3px}
+main{max-width:1120px;margin:auto;padding:32px 28px 48px}header{display:flex;align-items:center;gap:12px;padding-bottom:24px;border-bottom:1px solid var(--line);font-size:14px;font-weight:650;letter-spacing:.02em}.mark{background:var(--accent);color:white;border-radius:12px;width:42px;height:42px;display:grid;place-items:center;letter-spacing:0;font-size:15px}
+.intro{margin:30px 0 24px}h1{font-size:clamp(38px,6vw,64px);line-height:1.04;letter-spacing:-.045em;margin:0 0 12px;font-weight:750}.intro p{margin:0;color:var(--sub);font-size:18px}
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(290px,1fr);gap:24px;align-items:start}.player{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--white)}video{display:block;width:100%;aspect-ratio:4/3;background:#101818;object-fit:contain}.player-info{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:16px 18px;font-size:14px;color:var(--sub)}.status{font-weight:650;color:var(--ink)}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:24px}h2{font-size:22px;letter-spacing:-.025em;margin:0 0 6px}.panel p{font-size:14px;color:var(--sub);margin:0 0 18px}.full{display:block;width:100%;text-align:left;padding:13px 15px;border:1px solid var(--line);background:var(--paper);border-radius:10px;font-weight:700}.full[aria-pressed=true],.segment[aria-pressed=true]{background:var(--accent);color:var(--white);border-color:var(--accent)}.segments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0 22px}.segment{border:1px solid var(--line);background:white;border-radius:12px;min-height:77px;padding:10px 4px;display:grid;place-items:center;align-content:center;gap:3px}.letter{font-size:25px;line-height:1;font-weight:720}.time{font-size:12px;font-variant-numeric:tabular-nums}.segment[aria-pressed=false]:hover,.full[aria-pressed=false]:hover{background:var(--soft)}.settings{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:14px}.settings label{font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:12px}select{border:1px solid var(--line);background:white;border-radius:8px;padding:9px;min-width:94px}input[type=checkbox]{width:21px;height:21px;accent-color:var(--accent);margin:0}input:focus-visible{outline:3px solid #a34a08;outline-offset:3px}.note{margin:22px 0 0;color:var(--sub);font-size:13px}details{margin-top:24px;border-top:1px solid var(--line);padding-top:17px;color:var(--sub);font-size:14px}summary{cursor:pointer;color:var(--ink);font-weight:650}details p{max-width:80ch}a{color:var(--accent);overflow-wrap:anywhere}#error{background:#fff0d9;color:#712e00;padding:12px;margin:0}[hidden]{display:none!important}
+@media(max-width:750px){main{padding:20px 16px 32px}.layout{grid-template-columns:1fr;gap:16px}.intro{margin:24px 0 20px}.panel{padding:18px}.segments{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:340px){.segments{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="mark" aria-hidden="true">PKL</span> Esperanta · Parolita Kompletigita Lingvo</header>
+<section class="intro"><h1>Consonnes</h1><p>Regardez la vidéo originale.</p></section>
+<div class="layout">
+<section class="player" aria-label="Démonstration originale">
+<video id="video" controls playsinline preload="metadata" aria-label="Vidéo PKL originale"></video>
+<p id="error" role="alert" hidden></p>
+<div class="player-info"><span id="status" class="status" role="status">Vidéo entière</span><span>Vidéo originale</span></div>
+</section>
+<section class="panel" aria-labelledby="study-title">
+<h2 id="study-title">Regardez et répétez</h2>
+<p id="segment-note" hidden>Choisissez une lettre ou un groupe de lettres pour regarder le passage correspondant.</p>
+<button class="full" id="all" type="button" aria-pressed="true">▶ Vidéo entière</button>
+<div class="segments" id="segments" aria-label="Passages de la vidéo"></div>
+<div class="settings">
+<label for="speed">Vitesse <select id="speed"><option value="0.5">0,5×</option><option value="0.75">0,75×</option><option value="1" selected>1×</option></select></label>
+<label for="repeat" id="repeat-row" hidden>Répéter le passage sélectionné <input type="checkbox" id="repeat" disabled></label>
+</div>
+<p id="annotation-note" class="note" hidden>Les passages sont des aides à l’apprentissage ajoutées avec des limites temporelles approximatives.</p>
+</section>
+</div>
+<details><summary>À propos du matériel original</summary><p>La vidéo et les données sources sont conservées sans modification. Les passages éventuellement ajoutés sont des aides pédagogiques, et non des interactions H5P originales.</p><p><a href="../../index.html?lang=fr&amp;id=22097#provenance" target="_top">Provenance du matériel</a></p></details>
+<noscript><p>Activez JavaScript pour utiliser les aides pédagogiques. <a href="assets/video-1.mp4">Ouvrir la vidéo originale.</a></p></noscript>
+</main>
+<script type="application/json" id="lesson-data">{"kind":"video_demonstration","language":"eo","lesson_id":"pkl-22097","limitations":["Original H5P runtime not reproduced; source preserved exactly.","Private migration candidate; no publication authorization implied.","Automatic compatibility is not pedagogical or browser acceptance."],"media":[{"audio_stream_count":0,"bytes":1505166,"duration_seconds":59.3593,"height":360,"id":"video-1","kind":"video","license":"U","mime":"video/mp4","path":"assets/video-1.mp4","sha256":"f347f7935d878d72e4a2574be06e8d65d470cdab00efa1456f29df6502247899","source_member":"content/videos/files-57b80fdb0f04c.mp4","video_codec":"h264","width":640}],"original_interactions":{"notes":["No configured timed assets or usable summary statements found in supplied content JSON.","Original H5P runtime not reproduced."],"summary":{"answer_choices_present":false,"displayAt_raw":3,"library":"H5P.Summary 1.10","source_pointer":"/interactiveVideo/summary","statement_group_count":1,"status":"empty_statement_group_not_rendered"},"timed_assets":[]},"schema_version":"0.1","source":{"activity_id":"22097","activity_title":"Konsonantoj","archive":{"bytes":1506866,"original_filename":"konsonantoj-2-22728.h5p","path":"source/original.h5p","sha256":"48f18cf0b184a7b680db7b9d4e8c9ce377fa4f122312c6bd968fa34a92610047"},"classification":"source_confirmed","content":{"path":"source/content.json","sha256":"2087fe2628f6d1f5629f447bd75b4b92be3101627cb420b8f6b1becc87689759"},"hidden_start_title":"Konsonantoj","hide_start_title":true,"license":"U","main_library":"H5P.InteractiveVideo 1.27","metadata":{"path":"source/h5p.json","sha256":"d6943802509316c9974e4bf1d6fa9e62691df5ae5b36b5cc0d338eb2d168bd83"},"original_language_metadata":"en","repository":"https://github.com/AJNOURI/Esperanta-PKL","source_paths":["index.back.html","index.html"],"source_tree_sha":"03cad935f5e7fcf0bf09631869ca06592993873f","url":"https://h5p.org/node/22097"},"study_aids":{"controls":["play_all","playback_speed","native_video_controls"],"provenance":"new_pilot_annotation_not_original_h5p_interactions","review_status":"no_generated_annotations","segments":[]},"title":"Konsonantoj"}</script>
+<script>
+"use strict";
+const lesson=JSON.parse(document.getElementById("lesson-data").textContent);
+const video=document.getElementById("video");
+const full=document.getElementById("all"),status=document.getElementById("status"),repeat=document.getElementById("repeat"),speed=document.getElementById("speed"),error=document.getElementById("error");
+const segments=lesson.study_aids.segments;
+for(const id of ["segment-note","annotation-note","repeat-row"])document.getElementById(id).hidden=!segments.length;
+let active=null, internalSeek=false, boundaryFrame=null;
+const buttons=new Map();
+video.src=lesson.media[0].path;
+function setActive(segment){
+  active=segment;
+  full.setAttribute("aria-pressed",String(!segment));
+  for(const [id,b] of buttons)b.setAttribute("aria-pressed",String(!!segment&&id===segment.id));
+  repeat.disabled=!segment;
+  if(!segment)repeat.checked=false;
+  status.textContent=segment?"Passage sélectionné : "+segment.label:"Vidéo entière";
+}
+function seek(time){internalSeek=true;video.currentTime=time;}
+function play(){
+  error.hidden=true;
+  const p=video.play();if(p)p.catch(e=>{if(e.name!=="AbortError"){error.textContent="La vidéo n’a pas pu démarrer. Utilisez le bouton du lecteur vidéo.";error.hidden=false;}});
+}
+function formatTime(seconds){return (Math.round(seconds*10)/10).toString().replace(".",",")+" s";}
+for(const segment of segments){
+  const b=document.createElement("button");b.type="button";b.className="segment";b.dataset.segment=segment.id;b.setAttribute("aria-pressed","false");
+  b.setAttribute("aria-label",segment.label+", "+formatTime(segment.start_seconds));
+  const letter=document.createElement("span");letter.className="letter";letter.textContent=segment.label;
+  const time=document.createElement("span");time.className="time";time.textContent=formatTime(segment.start_seconds);
+  b.append(letter,time);document.getElementById("segments").append(b);buttons.set(segment.id,b);
+  b.addEventListener("click",()=>{setActive(segment);seek(segment.start_seconds);play();});
+}
+full.addEventListener("click",()=>{setActive(null);seek(0);play();});
+speed.addEventListener("change",()=>{video.playbackRate=Number(speed.value);});
+video.addEventListener("ratechange",()=>{if([...speed.options].some(o=>Number(o.value)===video.playbackRate))speed.value=String(video.playbackRate);else speed.selectedIndex=-1;});
+video.addEventListener("seeked",()=>{if(internalSeek){internalSeek=false;return;}if(active&&(video.currentTime<active.start_seconds-0.15||video.currentTime>active.end_seconds+0.15))setActive(null);});
+function boundary(){
+  if(!active||video.paused||video.seeking)return;
+  if(video.currentTime>=active.end_seconds){
+    if(repeat.checked){seek(active.start_seconds);play();}
+    else{video.pause();seek(Math.min(active.end_seconds,video.duration));status.textContent="Fin du passage : "+active.label;}
+  }
+}
+video.addEventListener("timeupdate",boundary);
+function frame(){boundaryFrame=null;boundary();if(!video.paused)boundaryFrame=requestAnimationFrame(frame);}
+video.addEventListener("play",()=>{if(active&&video.currentTime>=active.end_seconds-0.05)seek(active.start_seconds);if(boundaryFrame===null)boundaryFrame=requestAnimationFrame(frame);});
+video.addEventListener("pause",()=>{if(boundaryFrame!==null)cancelAnimationFrame(boundaryFrame);boundaryFrame=null;});
+video.addEventListener("ended",()=>{if(active&&repeat.checked){seek(active.start_seconds);play();}else status.textContent=active?"Fin du passage : "+active.label:"Fin de la vidéo";});
+video.addEventListener("error",()=>{error.textContent="Impossible d’ouvrir la vidéo. Vérifiez que le dossier assets se trouve à côté de index.html.";error.hidden=false;});
+</script>
+</body></html>

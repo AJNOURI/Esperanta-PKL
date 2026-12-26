@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Добро пожаловать · Esperanta PKL</title>
+<style>
+:root{color-scheme:light;--ink:#172a2a;--sub:#4b6060;--paper:#f6f7f3;--accent:#17654d;--line:#d3dcd4;--soft:#e6efe7;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--paper);color:var(--ink)}button,select{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible,video:focus-visible,summary:focus-visible{outline:3px solid #a34a08;outline-offset:3px}
+main{max-width:1120px;margin:auto;padding:32px 28px 48px}header{display:flex;align-items:center;gap:12px;padding-bottom:24px;border-bottom:1px solid var(--line);font-size:14px;font-weight:650;letter-spacing:.02em}.mark{background:var(--accent);color:white;border-radius:12px;width:42px;height:42px;display:grid;place-items:center;letter-spacing:0;font-size:15px}
+.intro{margin:30px 0 24px}h1{font-size:clamp(38px,6vw,64px);line-height:1.04;letter-spacing:-.045em;margin:0 0 12px;font-weight:750}.intro p{margin:0;color:var(--sub);font-size:18px}
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(290px,1fr);gap:24px;align-items:start}.player{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--white)}video{display:block;width:100%;aspect-ratio:4/3;background:#101818;object-fit:contain}.player-info{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:16px 18px;font-size:14px;color:var(--sub)}.status{font-weight:650;color:var(--ink)}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:24px}h2{font-size:22px;letter-spacing:-.025em;margin:0 0 6px}.panel p{font-size:14px;color:var(--sub);margin:0 0 18px}.full{display:block;width:100%;text-align:left;padding:13px 15px;border:1px solid var(--line);background:var(--paper);border-radius:10px;font-weight:700}.full[aria-pressed=true],.segment[aria-pressed=true]{background:var(--accent);color:var(--white);border-color:var(--accent)}.segments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0 22px}.segment{border:1px solid var(--line);background:white;border-radius:12px;min-height:77px;padding:10px 4px;display:grid;place-items:center;align-content:center;gap:3px}.letter{font-size:25px;line-height:1;font-weight:720}.time{font-size:12px;font-variant-numeric:tabular-nums}.segment[aria-pressed=false]:hover,.full[aria-pressed=false]:hover{background:var(--soft)}.settings{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:14px}.settings label{font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:12px}select{border:1px solid var(--line);background:white;border-radius:8px;padding:9px;min-width:94px}input[type=checkbox]{width:21px;height:21px;accent-color:var(--accent);margin:0}input:focus-visible{outline:3px solid #a34a08;outline-offset:3px}.note{margin:22px 0 0;color:var(--sub);font-size:13px}details{margin-top:24px;border-top:1px solid var(--line);padding-top:17px;color:var(--sub);font-size:14px}summary{cursor:pointer;color:var(--ink);font-weight:650}details p{max-width:80ch}a{color:var(--accent);overflow-wrap:anywhere}#error{background:#fff0d9;color:#712e00;padding:12px;margin:0}[hidden]{display:none!important}
+@media(max-width:750px){main{padding:20px 16px 32px}.layout{grid-template-columns:1fr;gap:16px}.intro{margin:24px 0 20px}.panel{padding:18px}.segments{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:340px){.segments{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="mark" aria-hidden="true">PKL</span> Esperanta · Parolita Kompletigita Lingvo</header>
+<section class="intro"><h1>Добро пожаловать</h1><p>Посмотрите исходное видео.</p></section>
+<div class="layout">
+<section class="player" aria-label="Исходная демонстрация">
+<video id="video" controls playsinline preload="metadata" aria-label="Исходное видео PKL"></video>
+<p id="error" role="alert" hidden></p>
+<div class="player-info"><span id="status" class="status" role="status">Видео целиком</span><span>Исходное видео</span></div>
+</section>
+<section class="panel" aria-labelledby="study-title">
+<h2 id="study-title">Смотрите и повторяйте</h2>
+<p id="segment-note" hidden>Выберите букву или группу букв, чтобы посмотреть нужный фрагмент.</p>
+<button class="full" id="all" type="button" aria-pressed="true">▶ Видео целиком</button>
+<div class="segments" id="segments" aria-label="Фрагменты видео"></div>
+<div class="settings">
+<label for="speed">Скорость <select id="speed"><option value="0.5">0,5×</option><option value="0.75">0,75×</option><option value="1" selected>1×</option></select></label>
+<label for="repeat" id="repeat-row" hidden>Повторять выбранный фрагмент <input type="checkbox" id="repeat" disabled></label>
+</div>
+<p id="annotation-note" class="note" hidden>Фрагменты добавлены для обучения; их временные границы приблизительны.</p>
+</section>
+</div>
+<details><summary>Об исходном материале</summary><p>Исходное видео и данные сохранены без изменений. Добавленные фрагменты, если они есть, служат для обучения и не являются исходными интерактивными элементами H5P.</p><p><a href="../../index.html?lang=ru&amp;id=22099#provenance" target="_top">Происхождение материалов</a></p></details>
+<noscript><p>Включите JavaScript для использования учебных функций. <a href="assets/video-1.mp4">Открыть исходное видео.</a></p></noscript>
+</main>
+<script type="application/json" id="lesson-data">{"kind":"video_demonstration","language":"eo","lesson_id":"pkl-22099","limitations":["Original H5P runtime not reproduced; source preserved exactly.","Private migration candidate; no publication authorization implied.","Automatic compatibility is not pedagogical or browser acceptance."],"media":[{"audio_stream_count":0,"bytes":527934,"duration_seconds":22.188833,"height":480,"id":"video-1","kind":"video","license":"U","mime":"video/mp4","path":"assets/video-1.mp4","sha256":"4911789cdb5cc7bd57ba460d8cca23c78d649e2dcf35b1af6dfbf5384a90d6cb","source_member":"content/videos/files-57b81435e413b.mp4","video_codec":"h264","width":640}],"original_interactions":{"notes":["No configured timed assets or usable summary statements found in supplied content JSON.","Original H5P runtime not reproduced."],"summary":{"answer_choices_present":false,"displayAt_raw":3,"library":"H5P.Summary 1.10","source_pointer":"/interactiveVideo/summary","statement_group_count":1,"status":"empty_statement_group_not_rendered"},"timed_assets":[]},"schema_version":"0.1","source":{"activity_id":"22099","activity_title":"PKL-bonvenon","archive":{"bytes":529941,"original_filename":"bonvenon-22730.h5p","path":"source/original.h5p","sha256":"5e062238d2384bb5f83e8b988a25ff1d84de4bba09c01efff46ef2dd9fd0e210"},"classification":"source_confirmed","content":{"path":"source/content.json","sha256":"f0faa2122b46f6c058d5441e70c0237c6f1a2fecbb564799a836e69937785041"},"hidden_start_title":"Konsonantoj","hide_start_title":true,"license":"U","main_library":"H5P.InteractiveVideo 1.27","metadata":{"path":"source/h5p.json","sha256":"4f821d433cea3d4c595b6a855e41b7ea918a1a8e3bb216c35ce6607dc3dc4c73"},"original_language_metadata":"en","repository":"https://github.com/AJNOURI/Esperanta-PKL","source_paths":["index.back.html","index.html"],"source_tree_sha":"03cad935f5e7fcf0bf09631869ca06592993873f","url":"https://h5p.org/node/22099"},"study_aids":{"controls":["play_all","playback_speed","native_video_controls"],"provenance":"new_pilot_annotation_not_original_h5p_interactions","review_status":"no_generated_annotations","segments":[]},"title":"PKL-bonvenon"}</script>
+<script>
+"use strict";
+const lesson=JSON.parse(document.getElementById("lesson-data").textContent);
+const video=document.getElementById("video");
+const full=document.getElementById("all"),status=document.getElementById("status"),repeat=document.getElementById("repeat"),speed=document.getElementById("speed"),error=document.getElementById("error");
+const segments=lesson.study_aids.segments;
+for(const id of ["segment-note","annotation-note","repeat-row"])document.getElementById(id).hidden=!segments.length;
+let active=null, internalSeek=false, boundaryFrame=null;
+const buttons=new Map();
+video.src=lesson.media[0].path;
+function setActive(segment){
+  active=segment;
+  full.setAttribute("aria-pressed",String(!segment));
+  for(const [id,b] of buttons)b.setAttribute("aria-pressed",String(!!segment&&id===segment.id));
+  repeat.disabled=!segment;
+  if(!segment)repeat.checked=false;
+  status.textContent=segment?"Выбранный фрагмент: "+segment.label:"Видео целиком";
+}
+function seek(time){internalSeek=true;video.currentTime=time;}
+function play(){
+  error.hidden=true;
+  const p=video.play();if(p)p.catch(e=>{if(e.name!=="AbortError"){error.textContent="Не удалось запустить видео. Используйте кнопку воспроизведения.";error.hidden=false;}});
+}
+function formatTime(seconds){return (Math.round(seconds*10)/10).toString().replace(".",",")+" s";}
+for(const segment of segments){
+  const b=document.createElement("button");b.type="button";b.className="segment";b.dataset.segment=segment.id;b.setAttribute("aria-pressed","false");
+  b.setAttribute("aria-label",segment.label+", "+formatTime(segment.start_seconds));
+  const letter=document.createElement("span");letter.className="letter";letter.textContent=segment.label;
+  const time=document.createElement("span");time.className="time";time.textContent=formatTime(segment.start_seconds);
+  b.append(letter,time);document.getElementById("segments").append(b);buttons.set(segment.id,b);
+  b.addEventListener("click",()=>{setActive(segment);seek(segment.start_seconds);play();});
+}
+full.addEventListener("click",()=>{setActive(null);seek(0);play();});
+speed.addEventListener("change",()=>{video.playbackRate=Number(speed.value);});
+video.addEventListener("ratechange",()=>{if([...speed.options].some(o=>Number(o.value)===video.playbackRate))speed.value=String(video.playbackRate);else speed.selectedIndex=-1;});
+video.addEventListener("seeked",()=>{if(internalSeek){internalSeek=false;return;}if(active&&(video.currentTime<active.start_seconds-0.15||video.currentTime>active.end_seconds+0.15))setActive(null);});
+function boundary(){
+  if(!active||video.paused||video.seeking)return;
+  if(video.currentTime>=active.end_seconds){
+    if(repeat.checked){seek(active.start_seconds);play();}
+    else{video.pause();seek(Math.min(active.end_seconds,video.duration));status.textContent="Конец фрагмента: "+active.label;}
+  }
+}
+video.addEventListener("timeupdate",boundary);
+function frame(){boundaryFrame=null;boundary();if(!video.paused)boundaryFrame=requestAnimationFrame(frame);}
+video.addEventListener("play",()=>{if(active&&video.currentTime>=active.end_seconds-0.05)seek(active.start_seconds);if(boundaryFrame===null)boundaryFrame=requestAnimationFrame(frame);});
+video.addEventListener("pause",()=>{if(boundaryFrame!==null)cancelAnimationFrame(boundaryFrame);boundaryFrame=null;});
+video.addEventListener("ended",()=>{if(active&&repeat.checked){seek(active.start_seconds);play();}else status.textContent=active?"Конец фрагмента: "+active.label:"Конец видео";});
+video.addEventListener("error",()=>{error.textContent="Не удалось открыть видео. Проверьте, что папка assets находится рядом с index.html.";error.hidden=false;});
+</script>
+</body></html>
