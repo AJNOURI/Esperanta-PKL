@@ -16,7 +16,6 @@
   const nativeUrl = a => "activities/"+a.id+"/index"+(!reconstructed(a)&&lang!=="eo"?"."+lang:"")+".html"+(reconstructed(a)?"?lang="+lang:"");
   const main=document.querySelector("#main");
   main.replaceChildren();
-  const reviewUrl="activities/44268/references"+(lang==="eo"?"":"."+lang)+".html";
   document.querySelector("#home").href=url("learn");
   document.querySelector("#language-label").textContent=t.language;
   const sel=document.querySelector("#language");sel.value=lang;
@@ -47,13 +46,12 @@
       for(const a of items){const card=link("",url(view,a.id),"activity");card.append(el("span",t[a.kind],"type"),el("strong",t["title_"+a.id]),el("p",t["desc_"+a.id],"desc"),el("span",t.open+" →","open"));cards.append(card);}
       section.append(heading,cards);main.append(section);
     }
-    if(view==="explore")main.append(link(t.history_review+" →",reviewUrl,"review-link"));
   } else {
     document.title=t["title_"+node.id]+" — Esperanta PKL";
     main.append(link("← "+t[group],url(group),"back"),el("h1",t["title_"+node.id]),el("p",t["desc_"+node.id],"intro"));
 
     if(reconstructed(node)){main.append(el("p",t.reconstructed_note,"warning"));if(node.identity_evidence==="author")main.append(el("p",t.author_identity_note,"warning"));}
-    const actions=el("div",null,"actions");actions.append(link(t.direct,nativeUrl(node)));if(node.id==="44268"||node.id==="45383")actions.append(link(t.history_review,reviewUrl));main.append(actions);
+    const actions=el("div",null,"actions");actions.append(link(t.direct,nativeUrl(node)));main.append(actions);
     const frame=el("iframe",null,"native");frame.title=t["title_"+node.id];frame.src=nativeUrl(node);main.append(frame);
     // Keep an independently usable native player. Adapt height only to its measured content.
     let ro;
