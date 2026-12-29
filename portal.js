@@ -15,6 +15,7 @@
   const reconstructed=a=>a.kind==="reconstructed_video_only";
   const nativeUrl = a => "activities/"+a.id+"/index"+(!reconstructed(a)&&lang!=="eo"?"."+lang:"")+".html"+(reconstructed(a)?"?lang="+lang:"");
   const main=document.querySelector("#main");
+  main.replaceChildren();
   const reviewUrl="activities/44268/references"+(lang==="eo"?"":"."+lang)+".html";
   document.querySelector("#home").href=url("learn");
   document.querySelector("#language-label").textContent=t.language;
@@ -35,7 +36,7 @@
       for(const [name,href] of [["Espéranto-France","https://esperanto-france.org/"],["Espéranto Paris Île-de-France","https://esperanto.paris/"],["SAT-Amikaro","https://www.sat-amikaro.org/"]]){
         const a=link(name+" ↗",href);a.target="_blank";a.rel="noopener noreferrer";associations.append(a);
       }
-      about.append(credit,associations);main.append(about);
+      about.append(el("h3",t.origin_heading),credit,associations,el("h3",t.about_site),el("p",t.maintainer));main.append(about);
     }
     main.append(el("p",t[view+"_intro"],"intro"));
     if(q.has("id"))main.append(el("p",t.unknown,"warning"));
@@ -50,7 +51,7 @@
   } else {
     document.title=t["title_"+node.id]+" — Esperanta PKL";
     main.append(link("← "+t[group],url(group),"back"),el("h1",t["title_"+node.id]),el("p",t["desc_"+node.id],"intro"));
-    if(node.id==="45383"||node.id==="44268")main.append(el("p",node.id==="44268"?t.timeline_note:t.historical_note,"warning"));
+
     if(reconstructed(node)){main.append(el("p",t.reconstructed_note,"warning"));if(node.identity_evidence==="author")main.append(el("p",t.author_identity_note,"warning"));}
     const actions=el("div",null,"actions");actions.append(link(t.direct,nativeUrl(node)));if(node.id==="44268"||node.id==="45383")actions.append(link(t.history_review,reviewUrl));main.append(actions);
     const frame=el("iframe",null,"native");frame.title=t["title_"+node.id];frame.src=nativeUrl(node);main.append(frame);
@@ -61,11 +62,12 @@
       const resize=()=>{const h=Math.ceil(content.getBoundingClientRect().height+content.getBoundingClientRect().top+36);if(h>=100&&h<=(node.id==="44268"?50000:2500))frame.style.height=Math.max(h,420)+"px";};
       resize();if(window.ResizeObserver){ro=new ResizeObserver(resize);ro.observe(content);}
     }catch(_){/* fixed-height native frame remains usable */}});
+    if(node.id==="44268")return;
     const details=el("details",null,"provenance");details.id="provenance";if(location.hash==="#provenance")details.open=true;details.append(el("summary",t.provenance));
     details.append(el("p",t.source_id+": "+node.id+" · "+node.title));
     details.append(el("p",t.source_hash+": "+(node.archive_sha256||node.presentation_sha256),"hash"));
     details.append(el("p",t.media_hashes+": "+node.media_sha256.join(", "),"hash"));
-    details.append(el("p",reconstructed(node)?t.reconstructed_note:node.id==="44268"?t.timeline_note:t.original_note));
+    details.append(el("p",reconstructed(node)?t.reconstructed_note:t.original_note));
     main.append(details);
   }
 })();
