@@ -2,11 +2,11 @@
 
 **[Open the educational website / Accéder au site pédagogique](https://ajnouri.github.io/Esperanta-PKL/)**
 
-Esperanta PKL is an adaptation of Cued Speech to Esperanto, developed collectively by members of Espéranto-France and SAT-Amikaro. Abdel Nouri (AJNOURI) is a project contributor and the website maintainer.
+Esperanta PKL is an adaptation of Cued Speech to Esperanto, developed collectively by members of Espéranto-France and SAT-Amikaro. Abdel Nouri (AJNOURI) is a project contributor and the website maintainer, not the sole creator of PKL.
 
-Le PKL est le fruit d’un travail collectif mené par des membres des associations Espéranto-France et SAT-Amikaro, dans le but d’adapter le Cued Speech aux particularités phonétiques de l’espéranto et de rendre cette langue internationale plus accessible aux personnes sourdes et malentendantes. Abdel Nouri (AJNOURI) contribue au projet et assure le développement et la maintenance de cette plateforme pédagogique.
+Le PKL est le fruit d’un travail collectif mené par des membres des associations Espéranto-France et SAT-Amikaro, dans le but d’adapter le Cued Speech aux particularités phonétiques de l’espéranto et de rendre cette langue internationale plus accessible aux personnes sourdes et malentendantes. Abdel Nouri (AJNOURI) contribue au projet et assure le développement et la maintenance de cette plateforme pédagogique. Il n’est pas le créateur exclusif du PKL.
 
-PKL estas la rezulto de kolektiva laboro de membroj de la asocioj Espéranto-France kaj SAT-Amikaro. Abdel Nouri (AJNOURI) kontribuas al la projekto kaj prizorgas la lernoretejon.
+PKL estas la rezulto de kolektiva laboro de membroj de la asocioj Espéranto-France kaj SAT-Amikaro. Abdel Nouri (AJNOURI) kontribuas al la projekto kaj prizorgas la lernoretejon. Li ne estas la sola kreinto de PKL.
 
 ## Associations
 
