@@ -39,13 +39,62 @@
     }
     main.append(el("p",t[view+"_intro"],"intro"));
     if(q.has("id"))main.append(el("p",t.unknown,"warning"));
-    for(const unit of catalog.unit_order){const ids=catalog.units[unit];
-      const items=ids.map(id=>activities.find(a=>a.id===id)).filter(a=>a&&catalog.group[a.id]===view);if(!items.length)continue;
-      const section=el("section",null,"unit");const heading=el("h2",t["unit_"+unit]);heading.id="unit-"+unit;section.setAttribute("aria-labelledby",heading.id);
-      const cards=el("div",null,"cards");
-      for(const a of items){const card=link("",url(view,a.id),"activity");card.append(el("span",t[a.kind],"type"),el("strong",t["title_"+a.id]),el("p",t["desc_"+a.id],"desc"),el("span",t.open+" →","open"));cards.append(card);}
-      section.append(heading,cards);main.append(section);
+    const compareUnits = new Set(["pbm","fv","sx","tdn","sz","kgr","hh"]);
+    const diagram = {"22361":["media-27.png","vowel_diagram"],"22097":["media-26.png","consonant_diagram"]};
+    const byId = id => activities.find(a=>a.id===id);
+    function activityCard(a){
+      const card=link("",url(view,a.id),"activity");
+      card.append(el("span",t[a.kind],"type"),el("strong",t["title_"+a.id]),el("p",t["desc_"+a.id],"desc"));
+      if(diagram[a.id]){
+        const [file,key]=diagram[a.id];
+        const figure=el("figure",null,"pkl-diagram");
+        const img=el("img");img.src="activities/45383/assets/"+file;img.alt=t[key];img.loading="lazy";
+        figure.append(img,el("figcaption",t[key]));card.append(figure);
+      }
+      card.append(el("span",t.open+" →","open"));return card;
     }
+    function clip(a,variant=false){
+      const item=el("div",null,"comparison-clip");
+      if(variant)item.append(el("h5",t.compare_variant));
+      const video=el("video");video.controls=true;video.playsInline=true;video.preload="metadata";
+      video.src="activities/"+a.id+"/"+(reconstructed(a)?"video.mp4":"assets/video-1.mp4");
+      video.setAttribute("aria-label",t["title_"+a.id]);
+      video.addEventListener("play",()=>main.querySelectorAll("video").forEach(other=>{if(other!==video)other.pause();}));
+      item.append(video,link(t.full_lesson+" →",url(view,a.id),"lesson-link"));return item;
+    }
+    function comparison(unit,items){
+      const section=el("section",null,"comparison-unit");
+      const heading=el("h3",t["unit_"+unit]);heading.id="unit-"+unit;section.setAttribute("aria-labelledby",heading.id);
+      const grid=el("div",null,"comparison-grid");
+      const left=el("div",null,"comparison-panel"),right=el("div",null,"comparison-panel");
+      left.append(el("h4",t.without_pkl),clip(items[0]));
+      right.append(el("h4",t.with_pkl));
+      const primary=unit==="sx"?byId("45389"):items[1];
+      right.append(clip(primary));
+      if(unit==="sx")right.append(clip(byId("24304"),true));
+      grid.append(left,right);section.append(heading,grid);return section;
+    }
+    let comparisonSection;
+    for(const unit of catalog.unit_order){const ids=catalog.units[unit];
+      const items=ids.map(byId).filter(a=>a&&catalog.group[a.id]===view);if(!items.length)continue;
+      if(view==="learn"&&compareUnits.has(unit)){
+        if(!comparisonSection){
+          comparisonSection=el("section",null,"comparison-section");
+          const h=el("h2",t.comparison_heading);h.id="comparison-heading";
+          comparisonSection.setAttribute("aria-labelledby",h.id);
+          comparisonSection.append(h,el("p",t.comparison_intro,"unit-intro"));
+          main.append(comparisonSection);
+        }
+        comparisonSection.append(comparison(unit,items));continue;
+      }
+      const section=el("section",null,"unit");const heading=el("h2",t["unit_"+unit]);heading.id="unit-"+unit;section.setAttribute("aria-labelledby",heading.id);
+      section.append(heading);
+      if(t[unit+"_intro"])section.append(el("p",t[unit+"_intro"],"unit-intro"));
+      const cards=el("div",null,"cards"+(unit==="orientation"?" orientation-cards":""));
+      for(const a of items)cards.append(activityCard(a));
+      section.append(cards);main.append(section);
+    }
+    if(comparisonSection)comparisonSection.append(el("p",t.compare_practice,"practice-tip"));
   } else {
     document.title=t["title_"+node.id]+" — Esperanta PKL";
     main.append(link("← "+t[group],url(group),"back"),el("h1",t["title_"+node.id]),el("p",t["desc_"+node.id],"intro"));

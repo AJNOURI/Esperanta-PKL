@@ -10,3 +10,24 @@ main{padding-top:32px;min-height:55vh}h1{font-size:clamp(2rem,4vw,3rem);line-hei
 .creator-credit{border-top:1px solid var(--line);padding-top:12px;margin-top:12px!important}.association-links{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.95rem;font-weight:600}.association-links a{padding:5px 0}
 
 .review-link{display:inline-block;margin-top:18px;font-weight:650}.actions{display:flex;flex-wrap:wrap;gap:12px}
+
+/* M7.1 — explanations and side-by-side video comparisons */
+.unit-intro{max-width:860px;color:var(--muted);margin:0 0 16px}
+.orientation-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.orientation-cards .activity:first-child{grid-column:1/-1}
+.orientation-cards .activity{display:flex;flex-direction:column}
+.orientation-cards .open{margin-top:auto;padding-top:16px}
+.pkl-diagram{margin:18px 0 8px;padding:12px;background:#f6f7f3;border-radius:10px}
+.pkl-diagram img{display:block;width:100%;height:220px;object-fit:contain}
+.pkl-diagram figcaption{font-size:.875rem;color:var(--muted);margin-top:10px}
+.comparison-section>h2{margin-top:36px}
+.comparison-unit{margin:20px 0 24px}
+.comparison-unit h3{margin:0 0 8px;font-size:1.22rem}
+.comparison-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.comparison-panel{min-width:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.comparison-panel h4,.comparison-panel h5{font-size:1rem;margin:0 0 10px;color:var(--green)}
+.comparison-clip video{width:100%;display:block;aspect-ratio:16/9;background:#15241f;border-radius:8px;object-fit:contain}
+.comparison-clip+.comparison-clip{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}
+.lesson-link{display:inline-block;font-size:.9rem;font-weight:600;margin-top:10px;padding:4px 0}
+.practice-tip{background:#e8f1e9;border-left:3px solid #2e815d;padding:12px 16px;border-radius:8px}
+@media(max-width:600px){.orientation-cards,.comparison-grid{grid-template-columns:minmax(0,1fr)}.comparison-panel{padding:10px}.pkl-diagram img{height:180px}}
